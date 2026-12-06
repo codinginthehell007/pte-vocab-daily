@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Cài đặt</h2>
+{% if request.query_params.get("saved") %}<p class="ok">Đã lưu.</p>{% endif %}
+<form method="post" action="/settings" class="card form">
+  <label>Số thẻ ôn tối đa mỗi ngày (tối thiểu {{ min_limit }})
+    <input type="number" name="review_limit" min="{{ min_limit }}" value="{{ user.review_limit }}">
+  </label>
+  <p class="muted">Từ mới mỗi ngày: {{ user.daily_new }}</p>
+  <button class="btn" type="submit">Lưu</button>
+</form>
+{% endblock %}

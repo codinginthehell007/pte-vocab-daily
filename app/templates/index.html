@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="stats">
+  <div class="tile"><span class="num">{{ stats.streak }}</span><span class="lbl">ngày liên tiếp</span></div>
+  <div class="tile"><span class="num">{{ stats.learned }}<small>/{{ stats.total }}</small></span><span class="lbl">từ đã học</span></div>
+  <div class="tile"><span class="num">{% if stats.retention_30d is none %}–{% else %}{{ stats.retention_30d }}%{% endif %}</span><span class="lbl">nhớ được (30 ngày)</span></div>
+  <div class="tile"><span class="num">{{ stats.due_today }}</span><span class="lbl">cần ôn hôm nay</span></div>
+</section>
+
+<section>
+  <div class="row">
+    <h2>Từ mới hôm nay · {{ today.strftime("%d/%m/%Y") }}</h2>
+    <a class="btn" href="/study">Bắt đầu học ({{ queue_size }} thẻ)</a>
+  </div>
+  {% if words %}
+  <ol class="wordlist">
+    {% for w in words %}
+    <li><b>{{ w.headword }}</b> <span class="ipa">{{ w.ipa }}</span>
+      {% if w.meanings %}<div class="def">{{ w.meanings[0].pos }} · {{ w.meanings[0].definition }}</div>{% endif %}</li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="muted">Chưa có từ mới: bạn còn nhiều từ chưa học. Hãy học hết các thẻ đang chờ trước nhé.</p>
+  {% endif %}
+</section>
+{% endblock %}

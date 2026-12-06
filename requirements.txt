@@ -1,0 +1,8 @@
+fastapi==0.165.2
+uvicorn==0.55.0
+Jinja2==3.1.6
+SQLAlchemy==2.1.10
+psycopg[binary]==3.3.9
+httpx==0.29.0
+python-multipart==0.0.34
+tzdata==2025.2

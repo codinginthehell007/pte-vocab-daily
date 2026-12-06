@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Học · PTE Vocab Daily{% endblock %}
+{% block content %}
+<div id="app" class="study">
+  <p class="muted" id="progress"></p>
+  <div class="card flash" id="card">
+    <div class="front">
+      <span class="tag" id="tag"></span>
+      <h1 id="hw"></h1>
+      <div class="ipa" id="ipa"></div>
+      <button class="link" id="speak" type="button">🔊 Nghe phát âm</button>
+    </div>
+    <div class="back" id="back" hidden>
+      <div id="vi" class="vi"></div>
+      <ol id="meanings"></ol>
+      <div id="syn" class="muted"></div>
+    </div>
+  </div>
+  <div class="actions" id="show-row"><button class="btn" id="show" type="button">Hiện nghĩa (Space)</button></div>
+  <div class="actions" id="grade-row" hidden>
+    <button class="btn again" data-a="again" type="button">Quên (1)</button>
+    <button class="btn hard" data-a="hard" type="button">Khó (2)</button>
+    <button class="btn good" data-a="good" type="button">Nhớ (3)</button>
+    <button class="btn easy" data-a="easy" type="button">Dễ (4)</button>
+  </div>
+  <div id="done" hidden class="card"><h2>Xong rồi! 🎉</h2><p>Hết thẻ cho hôm nay. <a href="/">Về tổng quan</a></p></div>
+</div>
+<script id="cards-data" type="application/json">{{ cards | tojson }}</script>
+<script src="/static/study.js"></script>
+{% endblock %}
